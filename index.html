@@ -444,7 +444,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:v
         </div>
         <div class="hero-reel" id="hero-reel" role="button" tabindex="0" aria-label="Play featured clip">
           <div class="vid-box" id="hero-vid"><video id="hero-video" muted loop playsinline preload="metadata"></video></div>
-          <div class="slate"><span>FEATURED · Dolly in</span><span>21:9 · 24 fps · 0:10</span></div>
+          <div class="slate"><span>FEATURED · Dolly in</span><span>21:9 · 30 fps · 0:10</span></div>
         </div>
       </div>
       <div class="bar-row">
@@ -896,7 +896,7 @@ $('#gen-form').addEventListener('submit', e => {
   const start = performance.now(), total = 1500 + dur*80;
   (function tick(){
     const k = Math.min(1, (performance.now() - start)/total);
-    bar.style.width = (k*100) + '%'; dev.textContent = 'Rendering frame ' + Math.round(k*dur*24) + ' / ' + (dur*24);
+    bar.style.width = (k*100) + '%'; dev.textContent = 'Rendering frame ' + Math.round(k*dur*30) + ' / ' + (dur*30);
     if (k < 1) return requestAnimationFrame(tick);
     const clip = {
       id:'m' + Date.now(),
@@ -983,7 +983,7 @@ function openModal(clip){
   $('#m-who span:last-child').textContent = clip.by;
   $('#m-title').textContent = clip.prompt;
   $('#m-specs').innerHTML = '';
-  [['Scene',SCENE_LABEL[clip.scene] || 'Cinema'],['Camera',CAMS[clip.cam] || 'Dynamic'],['Aspect',clip.ar],['Length',fmtDur(clip.dur) + ' · 30 fps'],['Likes', (clip.likes || 0).toLocaleString()]].forEach(([k,v]) => { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = v; $('#m-specs').append(dt,dd); });
+  [['Scene',SCENE_LABEL[clip.scene] || 'Cinema'],['Camera',CAMS[clip.cam] || 'Dynamic'],['Aspect',clip.ar],['Length',fmtDur(clip.dur) + (getVideoUrl(clip).match(/_(\d+)fps/) ? ' · ' + getVideoUrl(clip).match(/_(\d+)fps/)[1] + ' fps' : '')],['Likes', (clip.likes || 0).toLocaleString()]].forEach(([k,v]) => { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = v; $('#m-specs').append(dt,dd); });
   syncModalFav();
   $('#modal').hidden = false;
   $('#m-fail').hidden = true;
